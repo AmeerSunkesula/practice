@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 id="var">Count: <span id="count"></span></h1>
+    <button id="increment" onclick="increase()"><h3>value penchu</h3></button>
+    <button id="decrement" onclick="decrease()"><h3>value thaggu</h3></button>
+  </body>
+  <script>
+    var count = 0;
+    function increase() {
+      count++;
+      document.getElementById("count").innerText = count;
+      if (count <= 0) {
+        document.getElementById("decrement").style.display = "none";
+      } else {
+        document.getElementById("decrement").style.display = "inline-block";
+      }
+    }
+    function decrease() {
+      count--;
+      document.getElementById("count").innerText = count;
+      if (count <= 0) {
+        document.getElementById("decrement").style.display = "none";
+      } else {
+        document.getElementById("decrement").style.display = "inline-block";
+      }
+    }
+    console.dir(document.getElementById("increment"));
+    document.getElementById("count").innerText = count;
+  </script>
+</html>
