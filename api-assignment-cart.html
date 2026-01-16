@@ -115,8 +115,8 @@
         <h3 id="cartPrice">Total: $0.00</h3>
       </div>
     </div>
-    <button onclick="nextset()">previous</button>
-    <button onclick="prevset()">Next</button>
+    <button onclick="prevset()">previous</button>
+    <button onclick="nextset()">Next</button>
     <script>
       var s = 0;
       var cartItems = [];
@@ -292,7 +292,7 @@
       }
 
       function getProducts() {
-        fetch("https://dummyjson.com/product?limit=40&skip=" + s)
+        fetch("https://dummyjson.com/products?limit=40&skip=" + s)
           .then(function (res) {
             return res.json();
           })
@@ -302,12 +302,14 @@
           });
       }
       function nextset() {
-        s = s + 10;
+        s = s + 40;
         getProducts();
       }
       function prevset() {
-        s = s - 10;
-        getProducts();
+        if (s >= 40) {
+          s = s - 40;
+          getProducts();
+        }
       }
 
       getProducts();
